@@ -9,7 +9,7 @@ permissions:
   id-token: write
 concurrency:
   group: "pages"
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   deploy:
     environment:
@@ -17,16 +17,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Download site files
+        run: |
+          mkdir -p public
+          curl -fL --retry 3 https://raw.githubusercontent.com/DevAndreRB/in-memorium/main/index.html -o public/index.html
+          touch public/.nojekyll
+          test -s public/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: public
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
