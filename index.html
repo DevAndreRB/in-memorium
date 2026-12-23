@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f6f1"><meta name="description" content="In Memorium — suas memórias, seu espaço.">
+<title>In Memorium — suas memórias, seu espaço</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#173f35;--green2:#245748;--gold:#b99a55;--paper:#f7f6f1;--white:#fffefa;--ink:#26352f;--muted:#7d8982;--line:#e6e7df;--shadow:0 18px 50px #1b3d3012}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.brand{display:flex;align-items:center;gap:13px;color:var(--green)}.mark{width:48px;height:48px;border:1px solid #d8d5c9;border-radius:13px;display:grid;place-items:center;position:relative;background:#fffefa;font:800 20px Manrope;letter-spacing:-3px}.mark:before,.mark:after{content:"";position:absolute;inset:5px;border:1px solid #b99a5570;border-radius:9px;transform:translate(-3px,-3px);z-index:-1}.mark span:first-child{color:var(--green)}.brand b{display:block;font:800 18px Manrope;letter-spacing:-.6px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.shell{max-width:1240px;margin:auto;min-height:100vh;display:grid;grid-template-columns:250px 1fr;background:var(--white);box-shadow:var(--shadow)}aside{background:#fbfaf6;border-right:1px solid var(--line);padding:28px 20px;display:flex;flex-direction:column;min-height:100vh}.side-label,.eyebrow{font-size:10px;letter-spacing:1.6px;font-weight:700;color:#9a9f95}.side-label{margin:45px 0 15px 10px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;text-align:left;padding:12px 13px;border-radius:9px;color:#68776e;font-size:13px}.nav button.active,.nav button:hover{background:#eaf0eb;color:var(--green);font-weight:700}.aside-note{margin-top:auto;background:#f0f2eb;border:1px solid #e5e8dd;padding:17px;border-radius:12px;font-size:12px;line-height:1.6;color:#66746b}.aside-note b{color:var(--green)}
+main{min-width:0}.top{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 42px}.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--gold);padding:0 9px}.user{font-size:12px;color:var(--green);font-weight:700}.content{padding:42px;max-width:1000px}.intro h1{font:700 32px Manrope;letter-spacing:-1px;color:var(--green);margin:12px 0 8px}.intro p{font-size:14px;color:var(--muted);margin:0 0 28px;line-height:1.7}
+.composer{border:1px solid var(--line);border-radius:15px;padding:22px;background:#fff;box-shadow:0 8px 25px #1b3d3008}.composer label{font-weight:700;color:var(--green);font-size:14px}.composer textarea{width:100%;border:0;resize:vertical;outline:none;min-height:74px;padding:16px 0;color:var(--ink);font-size:14px}.composer textarea::placeholder{color:#a6afa8}.tools{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eff0ea;padding-top:14px;gap:10px}.tools small{color:var(--muted);font-size:11px}.btn{border:0;border-radius:9px;padding:11px 17px;background:var(--green);color:white;font-size:12px;font-weight:700}.btn:hover{background:var(--green2)}.btn.secondary{background:#eef1eb;color:var(--green)}.gold-rule{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:34px 0 28px;opacity:.75}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.section-head h2{font:700 20px Manrope;color:var(--green);margin:0}.section-head span{font-size:11px;color:var(--muted)}.feed{display:grid;gap:12px}.memory,.album{border:1px solid var(--line);border-radius:12px;padding:17px;background:white}.memory p{margin:0 0 10px;line-height:1.6;font-size:13px;white-space:pre-wrap}.memory small,.album small{color:var(--muted);font-size:11px}.empty{padding:32px;text-align:center;border:1px dashed #d9ded5;border-radius:12px;color:var(--muted);font-size:13px}
+.album-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}.album{padding:0;overflow:hidden;cursor:pointer}.cover{height:115px;background:linear-gradient(135deg,#dce8df,#9eb6a5);display:grid;place-items:center;color:#fff;font:700 34px Manrope}.album:nth-child(3n+2) .cover{background:linear-gradient(135deg,#e9e2d0,#b6a886)}.album:nth-child(3n) .cover{background:linear-gradient(135deg,#d9e2e0,#8ba8a0)}.album-body{padding:14px}.album-body b{display:block;color:var(--green);margin-bottom:5px;font-size:13px}
+#albumsPage h1{font:700 28px Manrope;color:var(--green);margin:0 0 8px}#albumsPage>p{color:var(--muted);font-size:13px;margin-bottom:24px}
+#photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:18px}#photos img{width:100%;height:150px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
+.modal-bg{position:fixed;inset:0;background:#10251dcc;display:grid;place-items:center;padding:20px;z-index:5}.modal{background:var(--white);padding:24px;border-radius:14px;width:min(420px,100%);box-shadow:var(--shadow)}.modal h3{font:700 20px Manrope;color:var(--green);margin-top:0}.modal input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;margin:8px 0 15px}
+footer{font-size:10px;color:#a0a69e;text-align:center;padding:24px}
+@media(max-width:760px){.shell{display:block}aside{min-height:0;padding:15px 18px;border-right:0;border-bottom:1px solid var(--line)}.side-label,.aside-note{display:none}.nav{display:flex;overflow:auto;margin-top:15px}.nav button{white-space:nowrap;padding:9px 12px}.top{height:58px;padding:0 18px}.content{padding:28px 18px}.intro h1{font-size:26px}.tools{align-items:flex-start;flex-direction:column}.brand b{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+<a class="brand" href="#" style="text-decoration:none"><div class="mark"><span>I</span><span>M</span></div><div><b>In Memorium</b><small>Suas memórias, seu espaço.</small></div></a>
+<div class="side-label">SEU ESPAÇO PESSOAL</div>
+<nav class="nav"><button class="active" data-view="home">⌂ &nbsp; Visão geral</button><button data-view="albums">▧ &nbsp; Meus álbuns</button></nav>
+<div class="aside-note"><b>Suas memórias, suas regras.</b><br>Seus registros começam privados. Você escolhe quando compartilhar.</div>
+</aside>
+<main><header class="top"><div class="crumb">Meu espaço <b>/</b><strong id="crumb">Visão geral</strong></div><div class="user" id="userLabel">Visitante</div></header>
+<div class="content" id="homePage">
+<div class="intro"><span class="eyebrow">SEU ESPAÇO PESSOAL</span><h1>Um lugar para guardar o que importa.</h1><p>Registre um pensamento, uma lembrança ou um momento que queira preservar.</p></div>
+<section class="composer"><label for="memory">O que você está pensando ou quer guardar hoje?</label><textarea id="memory" placeholder="Escreva aqui uma lembrança, uma ideia ou algo especial..."></textarea><div class="tools"><small>✧ &nbsp; Registro privado</small><button class="btn" id="saveMemory">Guardar lembrança</button></div></section>
+<div class="gold-rule"></div><div class="section-head"><h2>Suas lembranças</h2><span>Visível somente para você</span></div><div class="feed" id="feed"><div class="empty">Seu espaço começa com uma lembrança.</div></div>
+<div class="gold-rule"></div><div class="section-head"><h2>Seus álbuns</h2><button class="btn secondary" id="newAlbum">＋ Novo álbum</button></div><div class="album-grid" id="albumGrid"></div>
+</div>
+<div class="content hidden" id="albumsPage"><span class="eyebrow">ORGANIZE DO SEU JEITO</span><h1>Meus álbuns</h1><p>Crie coleções para separar suas histórias e encontrar tudo com facilidade.</p><button class="btn" id="newAlbum2">＋ Novo álbum</button><div class="gold-rule"></div><div class="album-grid" id="albumGrid2"></div></div>
+<footer>IN MEMORIUM · UM LUGAR PARA GUARDAR HISTÓRIAS</footer>
+</main></div>
+<div class="modal-bg hidden" id="modal"><div class="modal"><h3>Novo álbum</h3><label for="albumName">Nome do álbum</label><input id="albumName" maxlength="50" placeholder="Ex.: Viagens, Família, Momentos..."><label for="albumDesc">Descrição (opcional)</label><input id="albumDesc" maxlength="120" placeholder="Uma pequena descrição"><div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn secondary" id="cancelModal">Cancelar</button><button class="btn" id="createAlbum">Criar álbum</button></div></div></div>
+<script>
+const $=s=>document.querySelector(s);let memories=JSON.parse(localStorage.getItem('im_memories')||'[]');let albums=JSON.parse(localStorage.getItem('im_albums')||'null')||[{name:'Viagens',desc:'Lugares que marcaram a sua história.'},{name:'Família',desc:'Pessoas que fazem parte de tudo.'},{name:'Momentos especiais',desc:'Dias que merecem ser lembrados.'}];
+function persist(){localStorage.setItem('im_memories',JSON.stringify(memories));localStorage.setItem('im_albums',JSON.stringify(albums))}
+function render(){const feed=$('#feed');feed.innerHTML=memories.length?memories.map(m=>'<article class="memory"><p>'+escapeHtml(m.text)+'</p><small>'+new Date(m.date).toLocaleString('pt-BR')+' · Privado</small></article>').join(''):'<div class="empty">Seu espaço começa com uma lembrança.</div>';const cards=albums.map((a,i)=>'<article class="album" data-album="'+i+'"><div class="cover">▧</div><div class="album-body"><b>'+escapeHtml(a.name)+'</b><small>'+escapeHtml(a.desc||'Álbum pessoal')+'</small></div></article>').join('');$('#albumGrid').innerHTML=cards;$('#albumGrid2').innerHTML=cards}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('#saveMemory').onclick=()=>{let text=$('#memory').value.trim();if(!text)return;memories.unshift({text,date:Date.now()});$('#memory').value='';persist();render()};
+function openModal(){$('#modal').classList.remove('hidden');$('#albumName').focus()}function closeModal(){$('#modal').classList.add('hidden');$('#albumName').value='';$('#albumDesc').value=''}
+$('#newAlbum').onclick=$('#newAlbum2').onclick=openModal;$('#cancelModal').onclick=closeModal;$('#createAlbum').onclick=()=>{let name=$('#albumName').value.trim();if(!name)return;albums.push({name,desc:$('#albumDesc').value.trim()});persist();render();closeModal()};
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('active',x===b));let albumsView=b.dataset.view==='albums';$('#homePage').classList.toggle('hidden',albumsView);$('#albumsPage').classList.toggle('hidden',!albumsView);$('#crumb').textContent=albumsView?'Meus álbuns':'Visão geral'});
+$('#userLabel').textContent=localStorage.getItem('im_user')||'Visitante';render();
+</script>
+</body></html>
