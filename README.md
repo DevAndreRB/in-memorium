@@ -13,3 +13,6 @@ Esta é uma demonstração front-end. Os registros ficam no armazenamento local 
 
 ## Publicação
 O workflow em `.github/workflows/pages.yml` publica automaticamente a pasta raiz na branch `main` a cada atualização.
+
+
+Atualizado para disparar a publicação automática no GitHub Pages.
