@@ -16,3 +16,5 @@ O workflow em `.github/workflows/pages.yml` publica automaticamente a pasta raiz
 
 
 Atualizado para disparar a publicação automática no GitHub Pages.
+
+Deploy retry.
